@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { User, UserRole } from './types';
 import { api } from './services/api';
 import { supabase } from './services/supabase';
@@ -129,15 +130,18 @@ const App: React.FC = () => {
   };
 
   return (
-    <Layout 
-      user={user} 
-      onLogout={handleLogout} 
-      onNavigate={navigate}
-      onBack={handleBack}
-      currentPage={currentPage}
-    >
-      {renderPage()}
-    </Layout>
+    <>
+      <Layout 
+        user={user} 
+        onLogout={handleLogout} 
+        onNavigate={navigate}
+        onBack={handleBack}
+        currentPage={currentPage}
+      >
+        {renderPage()}
+      </Layout>
+      <SpeedInsights />
+    </>
   );
 };
 
